@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee8dc">
+<title>Чек-лист к Новому 2027 году — Дом в порядке</title>
+<style>
+:root{
+  --cream:#f6f1e8;--paper:#fffdf8;--olive:#78815a;--olive-dark:#596342;
+  --terracotta:#b87555;--ink:#49483e;--muted:#858174;--line:#e7dfd1;
+  --soft-olive:#edf0e5;--soft-terra:#f5e9e1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.wrap{width:min(760px,100%);margin:0 auto;padding:24px 16px 48px}
+header{text-align:center;padding:24px 12px 20px}
+.eyebrow{color:var(--terracotta);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,7vw,3rem);line-height:1.12;margin:10px 0;color:var(--olive-dark)}
+.subtitle{max-width:540px;margin:12px auto 0;color:var(--muted);font-size:1rem}
+.intro{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 18px;text-align:center}
+.intro p{margin:0}
+.progress-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:18px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px;font-weight:700}
+#progressText{color:var(--olive-dark);font-variant-numeric:tabular-nums}
+.track{height:10px;background:#eee9df;border-radius:20px;overflow:hidden}
+#progressBar{height:100%;width:0;background:var(--olive);border-radius:20px;transition:width .25s ease}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--paper);color:var(--olive-dark)}
+button:hover{background:var(--soft-olive)}
+#reset{color:#986044}
+.category{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:14px 0;overflow:hidden}
+.category-head{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;list-style:none}
+.category-head::-webkit-details-marker{display:none}
+.category-head:after{content:"＋";margin-left:auto;color:var(--olive);font-size:1.3rem;font-weight:400}
+details[open] .category-head:after{content:"−"}
+.category-title{font-family:Georgia,serif;font-size:1.2rem;color:var(--olive-dark);font-weight:600}
+.category-count{margin-left:auto;color:var(--muted);font-size:.86rem;white-space:nowrap}
+.category-head:after{margin-left:0}
+.items{padding:0 18px 16px;border-top:1px solid var(--line)}
+.item{display:flex;align-items:flex-start;gap:12px;padding:12px 2px;border-bottom:1px solid #f0ebe3;cursor:pointer}
+.item:last-child{border-bottom:0}
+.item input{appearance:none;flex:0 0 21px;width:21px;height:21px;border:1.7px solid #a6a18f;border-radius:6px;margin:1px 0 0;cursor:pointer;background:#fff}
+.item input:checked{background:var(--olive);border-color:var(--olive)}
+.item input:checked:after{content:"✓";display:block;color:white;text-align:center;font-size:15px;line-height:19px;font-weight:bold}
+.item span{flex:1}
+.item input:checked+span{color:#999486;text-decoration:line-through}
+.cat-progress{font-size:.8rem;color:var(--muted);margin:0 0 4px}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:20px 10px 0}
+footer strong{color:var(--terracotta);font-weight:600}
+@media(max-width:480px){.wrap{padding:12px 12px 34px}.category-head{padding:14px}.items{padding:0 14px 12px}.intro,.progress-card{padding:16px}.category-title{font-size:1.08rem}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div class="eyebrow">Дом в порядке</div>
+  <h1>Готовимся к Новому году!</h1>
+  <p class="subtitle">Небольшой чек-лист, который поможет без спешки подготовить дом, дела и себя к празднику.</p>
+</header>
+
+<section class="intro">
+  <p>Не обязательно успеть всё. Отмечайте то, что уже сделали, выбирайте свой темп и оставляйте место для радости ✨</p>
+</section>
+
+<section class="progress-card" aria-label="Общий прогресс">
+  <div class="progress-top"><span>Ваш прогресс</span><span id="progressText">0 из 34</span></div>
+  <div class="track"><div id="progressBar"></div></div>
+  <div class="actions">
+    <button type="button" id="expandAll">Развернуть все</button>
+    <button type="button" id="collapseAll">Свернуть все</button>
+    <button type="button" id="reset">Сбросить отметки</button>
+  </div>
+</section>
+
+<div id="checklist">
+<details class="category" open>
+  <summary class="category-head"><span class="category-title">🏡 Наводим порядок дома</span><span class="category-count" data-count>0 из 8</span></summary>
+  <div class="items">
+    <label class="item"><input type="checkbox" data-id="c1-1"><span>Разобрать вещи в прихожей, убрать лишнюю одежду и головные уборы</span></label>
+    <label class="item"><input type="checkbox" data-id="c1-2"><span>Освободить горизонтальные поверхности</span></label>
+    <label class="item"><input type="checkbox" data-id="c1-3"><span>Протереть пыль и зеркала</span></label>
+    <label class="item"><input type="checkbox" data-id="c1-4"><span>Привести в порядок кухню и холодильник</span></label>
+    <label class="item"><input type="checkbox" data-id="c1-5"><span>Разобрать вещи, давно ждущие места</span></label>
+    <label class="item"><input type="checkbox" data-id="c1-6"><span>Пропылесосить и вымыть полы</span></label>
+    <label class="item"><input type="checkbox" data-id="c1-7"><span>Постирать шторы или освежить домашний текстиль</span></label>
+    <label class="item"><input type="checkbox" data-id="c1-8"><span>Помыть сантехнику и убрать пустые или просроченные бутылочки</span></label>
+  </div>
+</details>
+
+<details class="category" open>
+  <summary class="category-head"><span class="category-title">📝 Наводим порядок в делах</span><span class="category-count" data-count>0 из 4</span></summary>
+  <div class="items">
+    <label class="item"><input type="checkbox" data-id="c2-1"><span>Рассчитаться с долгами, налогами и счетами</span></label>
+    <label class="item"><input type="checkbox" data-id="c2-2"><span>Вернуть временно взятые вещи</span></label>
+    <label class="item"><input type="checkbox" data-id="c2-3"><span>Записаться к парикмахеру, массажисту, косметологу или на маникюр</span></label>
+    <label class="item"><input type="checkbox" data-id="c2-4"><span>Пройти ежегодное обследование: УЗИ, анализы, специалисты</span></label>
+  </div>
+</details>
+
+<details class="category" open>
+  <summary class="category-head"><span class="category-title">🎄 Создаём праздничную атмосферу</span><span class="category-count" data-count>0 из 6</span></summary>
+  <div class="items">
+    <label class="item"><input type="checkbox" data-id="c3-1"><span>Достать и проверить новогодние украшения</span></label>
+    <label class="item"><input type="checkbox" data-id="c3-2"><span>Поставить ёлку, украсить гирляндами и повесить игрушки</span></label>
+    <label class="item"><input type="checkbox" data-id="c3-3"><span>Украсить комнаты новогодней атрибутикой</span></label>
+    <label class="item"><input type="checkbox" data-id="c3-4"><span>Заменить текстиль на зимний, уютный</span></label>
+    <label class="item"><input type="checkbox" data-id="c3-5"><span>Создать уют с помощью приятных мелочей</span></label>
+    <label class="item"><input type="checkbox" data-id="c3-6"><span>Получить удовольствие от новогодних приготовлений</span></label>
+  </div>
+</details>
+
+<details class="category" open>
+  <summary class="category-head"><span class="category-title">🛍 Готовимся к празднику</span><span class="category-count" data-count>0 из 8</span></summary>
+  <div class="items">
+    <label class="item"><input type="checkbox" data-id="c4-1"><span>Составить список подарков</span></label>
+    <label class="item"><input type="checkbox" data-id="c4-2"><span>Купить или заказать подарки близким</span></label>
+    <label class="item"><input type="checkbox" data-id="c4-3"><span>Купить упаковочную бумагу, пакеты или коробки и красиво упаковать подарки</span></label>
+    <label class="item"><input type="checkbox" data-id="c4-4"><span>Продумать праздничную сервировку стола</span></label>
+    <label class="item"><input type="checkbox" data-id="c4-5"><span>Продумать новогоднее меню и подготовить рецепты</span></label>
+    <label class="item"><input type="checkbox" data-id="c4-6"><span>Составить список продуктов</span></label>
+    <label class="item"><input type="checkbox" data-id="c4-7"><span>Позаботиться о новогодних костюмах для детских утренников</span></label>
+    <label class="item"><input type="checkbox" data-id="c4-8"><span>Заранее купить или сшить новогодний наряд для себя</span></label>
+  </div>
+</details>
+
+<details class="category" open>
+  <summary class="category-head"><span class="category-title">❤️ Не забываем о себе</span><span class="category-count" data-count>0 из 8</span></summary>
+  <div class="items">
+    <label class="item"><input type="checkbox" data-id="c5-1"><span>Посмотреть любимый новогодний фильм</span></label>
+    <label class="item"><input type="checkbox" data-id="c5-2"><span>Встретиться с близкими или друзьями</span></label>
+    <label class="item"><input type="checkbox" data-id="c5-3"><span>Исполнить свою мечту, пусть даже маленькую</span></label>
+    <label class="item"><input type="checkbox" data-id="c5-4"><span>Сходить в кино или театр</span></label>
+    <label class="item"><input type="checkbox" data-id="c5-5"><span>Сходить вечером на каток</span></label>
+    <label class="item"><input type="checkbox" data-id="c5-6"><span>Вспомнить всё хорошее, что произошло с вами в этом году</span></label>
+    <label class="item"><input type="checkbox" data-id="c5-7"><span>Составить планы на следующий год</span></label>
+    <label class="item"><input type="checkbox" data-id="c5-8"><span>Найти время для приятных мелочей</span></label>
+  </div>
+</details>
+</div>
+
+<footer>Пусть подготовка к празднику будет в радость!<br><strong>«Дом в порядке» · Ирина</strong></footer>
+</main>
+<script>
+(() => {
+  const KEY = 'dom-v-poryadke-new-year-2027';
+  const boxes = [...document.querySelectorAll('input[type="checkbox"][data-id]')];
+  const categories = [...document.querySelectorAll('.category')];
+  const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { return {}; } })();
+
+  boxes.forEach(box => {
+    box.checked = Boolean(saved[box.dataset.id]);
+    box.addEventListener('change', () => {
+      const state = {};
+      boxes.forEach(item => { state[item.dataset.id] = item.checked; });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      update();
+    });
+  });
+
+  function update() {
+    const done = boxes.filter(box => box.checked).length;
+    document.getElementById('progressText').textContent = `${done} из ${boxes.length}`;
+    document.getElementById('progressBar').style.width = `${boxes.length ? done / boxes.length * 100 : 0}%`;
+    categories.forEach(category => {
+      const items = [...category.querySelectorAll('input[type="checkbox"]')];
+      const count = items.filter(item => item.checked).length;
+      category.querySelector('[data-count]').textContent = `${count} из ${items.length}`;
+    });
+  }
+
+  document.getElementById('expandAll').addEventListener('click', () => categories.forEach(c => c.open = true));
+  document.getElementById('collapseAll').addEventListener('click', () => categories.forEach(c => c.open = false));
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!confirm('Сбросить все отметки чек-листа?')) return;
+    boxes.forEach(box => box.checked = false);
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
